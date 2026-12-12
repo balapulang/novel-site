@@ -1,0 +1,27 @@
+content:
+  - name: synopsis
+    label: Homepage & Synopsis
+    type: file
+    path: src/content/docs/index.mdx
+  - name: chapters
+    label: Novel Chapters
+    type: collection
+    path: src/content/docs/chapters
+    view:
+      fields: [ title, sidebar.order ]
+    fields:
+      - name: title
+        label: Chapter Title (e.g., Chapter 2: The Awakening)
+        type: string
+        required: true
+      - name: sidebar
+        label: Chapter Order
+        type: object
+        fields:
+          - name: order
+            label: Chapter Number (1, 2, 3...)
+            type: number
+            required: true
+      - name: body
+        label: Chapter Content
+        type: rich-text
