@@ -1,0 +1,57 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+---
+
+<Default {...Astro.props} />
+
+<div class="font-controls" aria-label="Font size controls">
+  <span>Text Size:</span>
+  <button id="font-dec" type="button">A-</button>
+  <button id="font-reset" type="button">Reset</button>
+  <button id="font-inc" type="button">A+</button>
+</div>
+
+<style>
+  .font-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--sl-color-gray-6);
+    width: fit-content;
+    font-size: 0.85rem;
+  }
+  .font-controls button {
+    cursor: pointer;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.25rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-text);
+    font-weight: 600;
+  }
+  .font-controls button:hover {
+    border-color: var(--sl-color-text-accent);
+  }
+</style>
+
+<script>
+  const content = document.querySelector('.sl-markdown-content') as HTMLElement;
+  let currentSize = parseInt(localStorage.getItem('novel-font-size') || '100', 10);
+
+  function applySize(size: number) {
+    if (!content) return;
+    currentSize = Math.min(Math.max(size, 75), 160);
+    content.style.fontSize = `${currentSize}%`;
+    content.style.lineHeight = '1.8';
+    localStorage.setItem('novel-font-size', String(currentSize));
+  }
+
+  applySize(currentSize);
+
+  document.getElementById('font-dec')?.addEventListener('click', () => applySize(currentSize - 10));
+  document.getElementById('font-reset')?.addEventListener('click', () => applySize(100));
+  document.getElementById('font-inc')?.addEventListener('click', () => applySize(currentSize + 10));
+</script>
